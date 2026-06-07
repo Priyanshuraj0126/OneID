@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Dashboard - OneID</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1200px-Amazon_logo.svg.png" alt="Amazon Logo">
+      </div>
+      
+      <div class="search-bar">
+        <input type="text" placeholder="Search Amazon">
+        <button class="search-button"><i class="search-icon">🔍</i></button>
+      </div>
+      
+      <div class="user-nav">
+        <div class="user-greeting" id="user-greeting">Hello, Priyanshu</div>
+        <button id="logout-button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="main-nav">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#">All</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Today's Deals</a></li>
+        <li><a href="#">Prime</a></li>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Books</a></li>
+        <li><a href="#">Fashion</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <main class="main-content">
+    <div class="container">
+      <!-- Welcome Section -->
+      <section class="welcome-section" id="welcome-section">
+        <h1>Welcome to Your Dashboard</h1>
+        <p>You've successfully signed in with OneID authentication.</p>
+      </section>
+      
+      <!-- Profile Card Section -->
+      <section class="profile-card" id="profile-card-section">
+        <h2>Your Profile</h2>
+        <div id="profile-details">
+          <p><strong>Name:</strong> <span id="user-name">Priyanshu Raj</span></p>
+          <p><strong>Email:</strong> <span id="user-email">priyanshuraj0126@gmail.com</span></p>
+          <p><strong>Phone:</strong> <span id="user-phone">7209881352</span></p>
+          <p><strong>Address:</strong> <span id="user-address">Loni kalbhor, Pune, Maharashtra, 412201</span></p>
+          <p><strong>Date of Birth:</strong> <span id="user-dob">26/01/2005</span></p>
+          <p><strong>Gender:</strong> <span id="user-gender">Male</span></p>
+          
+          <div class="verification-badge">
+            <span class="check-icon">✓</span>
+            <span>
+              <strong>Verified with OneID</strong><br>
+              Profile information securely shared from your digital identity
+            </span>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Recommendations Section -->
+      <section class="recommendations" id="recommendations-section">
+        <h2>Recommended for you</h2>
+        <div class="product-grid">
+          <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71AvQd3VzqL._AC_UL400_.jpg" alt="Smartphone">
+            <h3>OnePlus Nord CE 3 Lite 5G</h3>
+            <div class="price">₹19,999</div>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/61CGHv6kmWL._AC_UL400_.jpg" alt="Headphones">
+            <h3>boAt Rockerz 450 Bluetooth Headphone</h3>
+            <div class="price">₹1,299</div>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/61bX2AoGj2L._AC_UL400_.jpg" alt="Smartwatch">
+            <h3>Fire-Boltt Phoenix Smart Watch</h3>
+            <div class="price">₹1,499</div>
+            <button>Add to Cart</button>
+          </div>
+          <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/81UmTnrBDSL._AC_UL400_.jpg" alt="Laptop">
+            <h3>HP Laptop 15s, 12th Gen Intel Core i3-1215U</h3>
+            <div class="price">₹37,990</div>
+            <button>Add to Cart</button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- OneID Benefits Section -->
+      <section class="oneid-benefits" id="oneid-benefits-section">
+        <h2>Benefits of OneID Integration</h2>
+        <ul class="benefits-list">
+          <li>
+            <span class="benefit-icon">🔒</span>
+            <div class="benefit-content">
+              <h3>Secure Authentication</h3>
+              <p>Your personal information is securely stored and shared only with your consent.</p>
+            </div>
+          </li>
+          <li>
+            <span class="benefit-icon">⚡</span>
+            <div class="benefit-content">
+              <h3>Fast Checkout</h3>
+              <p>No need to enter shipping details each time - use your OneID for quick purchases.</p>
+            </div>
+          </li>
+          <li>
+            <span class="benefit-icon">🎯</span>
+            <div class="benefit-content">
+              <h3>Personalized Recommendations</h3>
+              <p>Get product suggestions tailored to your preferences and purchase history.</p>
+            </div>
+          </li>
+          <li>
+            <span class="benefit-icon">🌟</span>
+            <div class="benefit-content">
+              <h3>Verified Reviews</h3>
+              <p>Post reviews as a verified buyer without additional verification steps.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html> 

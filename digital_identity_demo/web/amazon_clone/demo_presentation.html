@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneID Demo Presentation</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f7;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .left-panel {
+            flex: 1;
+            background-color: #fff;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .right-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2e2e2e;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2e2e2e;
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        .qr-container {
+            margin-top: 20px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 320px;
+            text-align: center;
+        }
+        .login-button {
+            padding: 12px 30px;
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .login-button:hover {
+            background-color: #2c5282;
+        }
+        #qrCode {
+            margin: 20px auto;
+        }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .dot.waiting {
+            background-color: #eab308;
+        }
+        .dot.authenticated {
+            background-color: #22c55e;
+        }
+        .status-message {
+            font-weight: 500;
+        }
+        .feature-list {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+        .feature-list li {
+            margin-bottom: 10px;
+            color: #4b5563;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .user-info {
+            display: none;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .user-info-row {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .user-info-row:last-child {
+            border-bottom: none;
+        }
+        .user-info-label {
+            flex: 0 0 40%;
+            font-weight: 500;
+            color: #4b5563;
+        }
+        .user-info-value {
+            flex: 1;
+            color: #1f2937;
+        }
+        .success-check {
+            font-size: 4rem;
+            color: #22c55e;
+            margin-bottom: 20px;
+        }
+        .logo {
+            height: 50px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <img src="https://oneid.com/assets/images/logo.png" alt="OneID Logo" class="logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzJiNmNiMCI+T25lSUQ8L3RleHQ+PC9zdmc+'; this.style.objectFit='contain'">
+            <h1>OneID Authentication Demo</h1>
+            <p>Welcome to our demonstration of secure, passwordless authentication using OneID. This showcase demonstrates how users can easily log in to websites using our mobile app.</p>
+            
+            <div class="card">
+                <h2>How It Works</h2>
+                <ol class="feature-list">
+                    <li>Click the "Log in with OneID" button on the right to generate a QR code</li>
+                    <li>Scan the QR code using the OneID mobile app</li>
+                    <li>Authenticate yourself using your digital identity</li>
+                    <li>Watch as this website is automatically signed in</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h2>Key Benefits</h2>
+                <ul class="feature-list">
+                    <li>Passwordless authentication - no more forgetting passwords</li>
+                    <li>Control over your digital identity and personal information</li>
+                    <li>Enhanced security against phishing and password theft</li>
+                    <li>Seamless login experience across multiple devices</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div id="loginScreen">
+                <h2>Log In to Demo Portal</h2>
+                <p>Experience secure authentication without passwords</p>
+                <button id="oneIdLoginButton" class="login-button">Log in with OneID</button>
+            </div>
+            
+            <div id="qrScreen" style="display: none;">
+                <div class="qr-container">
+                    <h2>Scan with OneID App</h2>
+                    <canvas id="qrCode"></canvas>
+                    <div class="status-indicator">
+                        <div id="statusDot" class="dot waiting"></div>
+                        <div id="statusMessage" class="status-message">Waiting for scan...</div>
+                    </div>
+                </div>
+                <button id="cancelButton" class="login-button" style="background-color: #6b7280;">Cancel</button>
+            </div>
+            
+            <div id="successScreen" style="display: none;">
+                <div class="success-check">✓</div>
+                <h2>Successfully Authenticated!</h2>
+                <p>You're now securely logged in using OneID.</p>
+                
+                <div id="userInfo" class="user-info">
+                    <h3>Your Information</h3>
+                    <div class="user-info-row">
+                        <div class="user-info-label">Name:</div>
+                        <div id="userName" class="user-info-value">-</div>
+                    </div>
+                    <div class="user-info-row">
+                        <div class="user-info-label">Email:</div>
+                        <div id="userEmail" class="user-info-value">-</div>
+                    </div>
+                    <div class="user-info-row">
+                        <div class="user-info-label">Phone:</div>
+                        <div id="userPhone" class="user-info-value">-</div>
+                    </div>
+                    <div class="user-info-row">
+                        <div class="user-info-label">Address:</div>
+                        <div id="userAddress" class="user-info-value">-</div>
+                    </div>
+                </div>
+                
+                <button id="resetButton" class="login-button">Reset Demo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const oneIdLoginButton = document.getElementById('oneIdLoginButton');
+            const cancelButton = document.getElementById('cancelButton');
+            const resetButton = document.getElementById('resetButton');
+            const loginScreen = document.getElementById('loginScreen');
+            const qrScreen = document.getElementById('qrScreen');
+            const successScreen = document.getElementById('successScreen');
+            const statusDot = document.getElementById('statusDot');
+            const statusMessage = document.getElementById('statusMessage');
+            const userInfo = document.getElementById('userInfo');
+            
+            // User info elements
+            const userName = document.getElementById('userName');
+            const userEmail = document.getElementById('userEmail');
+            const userPhone = document.getElementById('userPhone');
+            const userAddress = document.getElementById('userAddress');
+            
+            let sessionId = null;
+            let pollInterval = null;
+            
+            // OneID login button click handler
+            oneIdLoginButton.addEventListener('click', async function() {
+                loginScreen.style.display = 'none';
+                qrScreen.style.display = 'block';
+                
+                try {
+                    // Create a new authentication session
+                    const response = await fetch('/api/create-session');
+                    if (!response.ok) throw new Error('Failed to create session');
+                    
+                    const data = await response.json();
+                    sessionId = data.sessionId;
+                    
+                    // Generate QR code with session ID
+                    const baseUrl = window.location.origin;
+                    const qrValue = `${baseUrl}/mobile?session=${sessionId}&automatic=true`;
+                    
+                    new QRious({
+                        element: document.getElementById('qrCode'),
+                        value: qrValue,
+                        size: 250,
+                        level: 'H'
+                    });
+                    
+                    // Start polling for session status
+                    startPolling(sessionId);
+                } catch (error) {
+                    console.error('Error generating QR code:', error);
+                    statusDot.className = 'dot waiting';
+                    statusMessage.textContent = 'Error generating QR code. Please try again.';
+                }
+            });
+            
+            // Cancel button click handler
+            cancelButton.addEventListener('click', function() {
+                stopPolling();
+                qrScreen.style.display = 'none';
+                loginScreen.style.display = 'block';
+            });
+            
+            // Reset button click handler
+            resetButton.addEventListener('click', function() {
+                successScreen.style.display = 'none';
+                loginScreen.style.display = 'block';
+                userInfo.style.display = 'none';
+            });
+            
+            // Start polling for session status
+            function startPolling(sid) {
+                // Clear any existing intervals
+                stopPolling();
+                
+                pollInterval = setInterval(async () => {
+                    try {
+                        const response = await fetch(`/api/check-session?sessionId=${sid}`);
+                        if (!response.ok) throw new Error('Failed to check session');
+                        
+                        const data = await response.json();
+                        
+                        if (data.status === 'authenticated') {
+                            // Session is authenticated
+                            stopPolling();
+                            
+                            // Show success screen
+                            qrScreen.style.display = 'none';
+                            successScreen.style.display = 'block';
+                            
+                            // Display user info if available
+                            if (data.userDetails) {
+                                userInfo.style.display = 'block';
+                                userName.textContent = data.userDetails.name || '-';
+                                userEmail.textContent = data.userDetails.email || '-';
+                                userPhone.textContent = data.userDetails.phone || '-';
+                                userAddress.textContent = data.userDetails.address || '-';
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Error checking session:', error);
+                    }
+                }, 2000); // Check every 2 seconds
+            }
+            
+            // Stop polling
+            function stopPolling() {
+                if (pollInterval) {
+                    clearInterval(pollInterval);
+                    pollInterval = null;
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

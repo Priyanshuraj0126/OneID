@@ -1,0 +1,375 @@
+/* Amazon Clone Login Page Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f3f3f3;
+    color: #111;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    padding: 20px 0;
+    flex: 1;
+}
+
+/* Logo */
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    width: 110px;
+    margin: 10px 0;
+}
+
+/* Card Styling */
+.card {
+    background-color: white;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    padding: 20px 26px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Headings */
+h1 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    height: 31px;
+    padding: 3px 7px;
+    border: 1px solid #a6a6a6;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 0 rgba(0, 0, 0, 0.07) inset;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: #e77600;
+    box-shadow: 0 0 3px 2px rgba(228, 121, 17, 0.5);
+    outline: none;
+}
+
+.forgot-password {
+    font-size: 13px;
+    text-decoration: none;
+    color: #0066c0;
+    margin-top: 5px;
+    display: inline-block;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+    color: #c45500;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    height: 31px;
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+    border: 1px solid #a88734;
+    border-radius: 3px;
+    color: #111;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to bottom, #f5d78e, #eeb933);
+}
+
+.btn-secondary {
+    width: 100%;
+    height: 31px;
+    background: linear-gradient(to bottom, #f7f8fa, #e7e9ec);
+    border: 1px solid #adb1b8;
+    border-radius: 3px;
+    color: #111;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(to bottom, #f5f6f7, #d9dcdf);
+}
+
+.btn-oneid {
+    width: 100%;
+    height: 40px;
+    background-color: #0e4f8b;
+    border: 1px solid #0e4f8b;
+    border-radius: 3px;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-oneid:hover {
+    background-color: #0c4478;
+}
+
+.oneid-logo {
+    width: 20px;
+    height: 20px;
+}
+
+/* Dividers */
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.divider h5 {
+    background-color: white;
+    display: inline-block;
+    padding: 0 8px;
+    font-size: 13px;
+    color: #767676;
+    font-weight: normal;
+    position: relative;
+    z-index: 2;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #e7e7e7;
+    z-index: 1;
+}
+
+/* Create Account Section */
+.new-to-amazon {
+    text-align: center;
+    position: relative;
+    margin: 20px 0;
+}
+
+.divider-text {
+    font-size: 12px;
+    color: #767676;
+    position: relative;
+    z-index: 2;
+    background: white;
+    padding: 0 8px;
+    display: inline-block;
+}
+
+.new-to-amazon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #e7e7e7;
+    z-index: 1;
+}
+
+/* OneID Button Customization */
+.oneid-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #6ba3e0, #4682b4);
+    border-color: #4682b4;
+}
+
+.oneid-button:hover {
+    background: linear-gradient(to bottom, #5a97d8, #3a76a8);
+}
+
+.oneid-logo {
+    height: 18px;
+    margin-right: 8px;
+}
+
+/* QR Code Container */
+#qr-container {
+    display: none;
+    text-align: center;
+}
+
+.qr-container h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.qrcode {
+    margin: 20px auto;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.status-message {
+    color: #0066c0;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+/* Error Message */
+.error-message {
+    color: #c40000;
+    margin: 5px 0;
+    font-size: 12px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* Footer */
+.footer {
+    padding: 10px 0 15px;
+    margin: 0 auto;
+    max-width: 600px;
+    text-align: center;
+}
+
+.footer-links {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    font-size: 12px;
+    color: #0066c0;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    color: #c45500;
+}
+
+.copyright {
+    font-size: 11px;
+    color: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .card {
+        padding: 15px;
+    }
+}
+
+/* QR Code Section */
+#qrSection {
+    display: none; /* Hidden initially */
+    max-width: 350px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 4px;
+    padding: 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+#statusMessage {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#qrCode {
+    display: block;
+    margin: 0 auto 20px;
+    width: 200px;
+    height: 200px;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+#qrInstructions {
+    text-align: left;
+    margin-top: 20px;
+}
+
+#qrInstructions h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#qrInstructions ol {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+#qrInstructions li {
+    margin-bottom: 8px;
+}
+
+.securityBadge {
+    background-color: #f7f7f7;
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.securityBadge i {
+    color: #067D62;
+    font-size: 18px;
+} 

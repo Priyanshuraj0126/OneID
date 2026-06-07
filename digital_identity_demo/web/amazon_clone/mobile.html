@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneID Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f3f3f3;
+            color: #111;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            max-width: 180px;
+            margin-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #232f3e;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+        select, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        button {
+            background-color: #FF9900;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #e88a00;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .info-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+        }
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .info-label {
+            flex: 0 0 40%;
+            font-weight: 500;
+        }
+        .info-value {
+            flex: 1;
+        }
+        .session-info {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .status {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status.warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e7f4e4;
+            color: #2e7d32;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .verified-badge svg {
+            margin-right: 5px;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        .back-button {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" class="logo">
+            <h2>OneID Authentication</h2>
+        </div>
+
+        <div class="session-info">
+            Session ID: <span id="sessionId">Loading...</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Select your Digital Identity</div>
+            <div class="form-group">
+                <select id="didSelector">
+                    <option value="">-- Select your Digital ID --</option>
+                    <option value="did:oneid:alice">Alice Smith</option>
+                    <option value="did:oneid:bob">Bob Johnson</option>
+                    <option value="did:oneid:charlie">Charlie Brown</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="userInfoSection" class="section" style="display:none;">
+            <div class="section-title">Your Information</div>
+            <div class="info-card">
+                <div class="info-row">
+                    <div class="info-label">Name:</div>
+                    <div id="userName" class="info-value">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Email:</div>
+                    <div id="userEmail" class="info-value">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Phone:</div>
+                    <div id="userPhone" class="info-value">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Address:</div>
+                    <div id="userAddress" class="info-value">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Date of Birth:</div>
+                    <div id="userDob" class="info-value">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Gender:</div>
+                    <div id="userGender" class="info-value">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusMessage" class="status info" style="display:none;"></div>
+
+        <div class="section">
+            <button id="signButton" disabled>Sign with OneID</button>
+            <button id="authenticateButton" disabled>Confirm Authentication</button>
+            <button id="backButton" class="back-button">Cancel</button>
+        </div>
+        
+        <div id="verificationStatus" style="display:none;">
+            <div class="verified-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Verified with OneID
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Modular v9+) -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        // These are imported in firebase-config.js, but good to be explicit if needed directly
+        // For example, if you need to use firebaseApp directly in this script block:
+        // import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js';
+        // import { getFirestore } from 'https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js';
+        // const firebaseApp = initializeApp(firebaseConfig); // firebaseConfig would be global from firebase-config.js
+        // const db = getFirestore(firebaseApp);
+    </script>
+
+    <!-- Firebase Config -->
+    <script type="module" src="firebase-config.js"></script> <!-- Should define firebaseConfig, app, db globally -->
+    
+    <!-- Existing scripts -->
+    <script type="module" src="mobile-demo.js"></script>
+    <script>
+        // This entire inline script block, from const urlParams down to the
+        // showStatusMessage function, is being removed to prevent conflict
+        // with mobile-demo.js, which handles the Firestore integration.
+    </script>
+</body>
+</html> 

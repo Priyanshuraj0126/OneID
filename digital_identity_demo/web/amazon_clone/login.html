@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Amazon Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <!-- Firebase SDKs -->
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-analytics.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-auth.js";
+    // Firebase modules will be available in the global scope for firebase-config.js
+    window.firebaseModules = {
+      initializeApp,
+      getAnalytics,
+      getFirestore,
+      getAuth
+    };
+  </script>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" class="logo">
+  </header>
+  
+  <div class="container">
+    <h1>Sign in</h1>
+    <div id="general-error-message" style="display:none; color:red; margin-bottom:10px; text-align:center;"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <div class="error-message" id="emailError">Enter a valid email address</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <div class="error-message" id="passwordError">Minimum 6 characters required</div>
+      </div>
+      
+      <button type="submit">Sign in</button>
+      
+      <div class="policy">
+        By continuing, you agree to Amazon's <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.
+      </div>
+    </form>
+    
+    <div class="divider">
+      <span>Or use OneID secure sign-in</span>
+    </div>
+    
+    <button id="oneIdButton" class="oneIdButton">
+      <i class="fas fa-qrcode"></i> Sign in with OneID
+    </button>
+  </div>
+  
+  <!-- QR Code Section -->
+  <div id="qrSection">
+    <div id="statusMessage">Scan the QR code with your OneID app</div>
+    <canvas id="qrCode"></canvas>
+    
+    <div id="qrInstructions">
+      <h3>How to use</h3>
+      <ol>
+        <li>Open your <strong>OneID app</strong> on your phone</li>
+        <li>Tap on <strong>Scan QR Code</strong> in the app</li>
+        <li>Point your camera at this QR code</li>
+        <li>Confirm your identity on your phone</li>
+      </ol>
+      
+      <div class="securityBadge">
+        <i class="fas fa-shield-alt"></i>
+        <span>Secure Identity Verification</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container create-account">
+    <div>New to Amazon?</div>
+    <button class="create-button">Create your Amazon account</button>
+  </div>
+  
+  <footer>
+    <div class="links">
+      <a href="#">Conditions of Use</a>
+      <a href="#">Privacy Notice</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="copyright">© 1996-2023, Amazon.com, Inc. or its affiliates</div>
+  </footer>
+  
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="scripts.js"></script>
+</body>
+</html> 
